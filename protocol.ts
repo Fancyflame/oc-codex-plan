@@ -1,4 +1,4 @@
-export const agentID = "codex-plan"
+export const agentID: string = "codex-plan"
 export const modeName = "Codex-Plan"
 
 // An unused Markdown link reference definition is invisible in rendered Markdown.

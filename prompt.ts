@@ -1,7 +1,7 @@
 import { completionMarker, modeName } from "./protocol.js"
 
 // Adapted from the complete captured Codex Plan Mode (Conversational) prompt.
-export const planningPrompt = `<collaboration_mode>
+export const planningPrompt: string = `<collaboration_mode>
 # ${modeName} (Conversational)
 
 Work in 3 phases, and chat your way to a great plan before finalizing it. A great plan is very detailed—intent- and implementation-wise—so that it can be handed to another engineer or agent to be implemented right away. It must be **decision complete**, where the implementer does not need to make any decisions.

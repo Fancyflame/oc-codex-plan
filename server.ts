@@ -7,7 +7,7 @@ export default Plugin.define({
     async setup(ctx) {
         await ctx.agent.transform((editor) => {
             editor.update(agentID, (agent) => {
-                agent.name = modeName;
+                agent.name = modeName as typeof agent.name;
                 agent.description =
                     "Explore and clarify requirements, then write a plan and stop.";
                 agent.mode = "primary";

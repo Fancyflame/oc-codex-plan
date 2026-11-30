@@ -3,7 +3,12 @@ import test from "node:test"
 import { hasCompletedPlan, onPlanReady } from "./completion.js"
 import { agentID, completionMarker } from "./protocol.js"
 
-function assistantMessage({ agent = agentID, finish = "stop", text = `# Plan\n\n${completionMarker}`, content = [{ type: "text", text }] } = {}) {
+function assistantMessage({ agent = agentID, finish = "stop", text = `# Plan\n\n${completionMarker}`, content = [{ type: "text", text }] }: {
+  agent?: string
+  finish?: string
+  text?: string
+  content?: Array<{ type: string; text?: string }>
+} = {}) {
   return { type: "assistant", agent, finish, content }
 }
 
@@ -21,10 +26,10 @@ test("recognizes only a finished plan with the hidden marker as its final conten
 test("announces only a completed Codex-Plan run for the active session", async () => {
   const listeners = new Map()
   const candidates = new Map()
-  const calls = []
-  let activeSession = "session-1"
+  const calls: unknown[] = []
+  let activeSession: string | undefined = "session-1"
   const data = {
-    on(type, listener) {
+    on(type: string, listener: (event: any) => void) {
       listeners.set(type, listener)
       return () => listeners.delete(type)
     },
@@ -44,7 +49,9 @@ test("announces only a completed Codex-Plan run for the active session", async (
     activeSession: () => activeSession,
     show: () => calls.push("show"),
   })
-  const emit = (type, sessionID, extra = {}) => listeners.get(type)({ data: { sessionID, ...extra } })
+  const emit = (type: string, sessionID: string, extra: Record<string, unknown> = {}) => {
+    listeners.get(type)?.({ data: { sessionID, ...extra } })
+  }
 
   emit("session.step.started", "session-1", { assistantMessageID: "message-1", agent: agentID })
   emit("session.execution.succeeded", "session-1")

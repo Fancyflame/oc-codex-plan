@@ -1,6 +1,6 @@
 import { onCleanup } from "solid-js"
 import { createKeyed, Plugin } from "@opencode/plugin/gui"
-import { onPlanReady } from "./completion.js"
+import { onPlanReady, type PlanReadyOptions } from "./completion.js"
 import { completionTitle, completionMessage } from "./protocol.js"
 
 export default Plugin.define({
@@ -9,7 +9,7 @@ export default Plugin.define({
     createKeyed(
       () => ctx.servers.get("sidecar")?.data,
       (data) => onCleanup(onPlanReady({
-        data,
+        data: data as PlanReadyOptions["data"],
         client: () => ctx.client,
         activeSession: () => {
           const session = ctx.sessions.current()
