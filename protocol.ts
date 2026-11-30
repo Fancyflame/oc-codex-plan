@@ -11,5 +11,5 @@ export const completionMessage = [
   "",
   "🚀 Implement — Switch to Build and ask it to implement the plan.",
   `✏️ Revise — Stay in ${modeName} and describe what to change.`,
-  "🛑 Stop — Close this prompt. No further action is needed.",
+  "🛑 Stop — No further action is needed.",
 ].join("\n")
