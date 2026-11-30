@@ -1,27 +1,29 @@
 {
-  "name": "opencode-codex-plan",
-  "version": "0.1.0",
-  "private": true,
-  "type": "module",
-  "exports": {
-    ".": "./dist/server.js",
-    "./tui": "./dist/tui.js",
-    "./gui-experimental": "./dist/gui-experimental.cjs"
-  },
-  "dependencies": {
-    "@opencode/plugin": "^2.4.2"
-  },
-  "devDependencies": {
-    "solid-js": "^1.9.0",
-    "tsx": "^4.23.15",
-    "typescript": "^5.9.3",
-    "vite": "^7.0.0",
-    "vite-plugin-solid": "^2.11.0"
-  },
-  "scripts": {
-    "build": "tsc -p tsconfig.build.json && vite build",
-    "typecheck": "tsc --noEmit",
-    "test": "tsx --test completion.test.ts",
-    "check": "npm run typecheck && npm test && npm run build"
-  }
+    "name": "oc-codex-plan",
+    "version": "0.1.0",
+    "private": true,
+    "type": "module",
+    "exports": {
+        ".": "./dist/server.js",
+        "./tui": "./dist/tui.js",
+        "./gui-experimental": "./dist/gui-experimental.cjs"
+    },
+    "dependencies": {
+        "@opencode/plugin": "^2.4.2"
+    },
+    "devDependencies": {
+        "solid-js": "^1.9.0",
+        "tsx": "^4.23.15",
+        "typescript": "^5.9.3",
+        "vite": "^7.0.0",
+        "vite-plugin-solid": "^2.11.0"
+    },
+    "scripts": {
+        "build": "tsc -p tsconfig.build.json && vite build",
+        "typecheck": "tsc --noEmit",
+        "test": "tsx --test completion.test.ts",
+        "check": "npm run typecheck && npm test && npm run build",
+        "install:project": "node install.mjs project",
+        "install:global": "node install.mjs global"
+    }
 }

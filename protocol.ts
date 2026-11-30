@@ -3,7 +3,7 @@ export const modeName = "Codex-Plan"
 
 // An unused Markdown link reference definition is invisible in rendered Markdown.
 // Keep it in the raw message so the popup can recognize the final plan.
-export const completionMarker = "[codex-plan-complete]: #codex-plan-complete"
+export const completionMarker = "[ proposed_plan ]: #codex_plan_proposed_plan"
 
 export const completionTitle = "✅ Plan ready"
 export const completionMessage = [
