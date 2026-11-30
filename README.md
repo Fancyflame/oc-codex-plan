@@ -4,15 +4,33 @@ This local OpenCode 2.x plugin adds a primary agent named **Codex-Plan**. It ada
 
 ## Install
 
-The plugin source is in `codex-plan/`. From the project root, run one of:
+Build and install the plugin with one of:
 
-```powershell
-npm --prefix .\codex-plan run install:project
-npm --prefix .\codex-plan run install:global
+```bash
+# 安装到当前目录
+npm run install:project
+
+# 安装到指定工程目录
+npm run install:project -- D:\path\to\project
+
+# 安装到全局
+npm run install:global
+
+# 覆盖安装到指定工程目录
+npm run reinstall:project -- D:\path\to\project
+
+# 覆盖安装到全局
+npm run reinstall:global
 ```
 
-`install:project` installs into the current working directory's `.opencode/plugins/codex-plan`.
-`install:global` installs into `~/.config/opencode/plugins/codex-plan`. Both commands compile the TypeScript sources first and install production dependencies. They stop if the destination already exists; remove or rename that destination before reinstalling. After installation, reload OpenCode with `/reload`.
+These commands install build dependencies on first run, compile the TypeScript sources in this project, then copy only `dist/` and `package.json` into the destination. OpenCode provides `@opencode/plugin` itself, so the installed plugin has no `node_modules` of its own. The project directory must already exist; it defaults to the current working directory. It can also be passed as `--dir <directory>` or by running the script directly:
+
+```bash
+node C:\path\to\oc-codex-plan\install.mjs project D:\path\to\project --force
+node C:\path\to\oc-codex-plan\install.mjs global
+```
+
+Pass `--force` to replace an existing installation. `npm run` consumes `--force` as its own option instead of forwarding it, so the script also reads `npm_config_force`; the `reinstall:*` scripts avoid this issue entirely. Global installs honor `XDG_CONFIG_HOME` when it is set. After installation, reload OpenCode with `/reload`.
 
 ## Use
 

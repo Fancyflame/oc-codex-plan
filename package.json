@@ -24,6 +24,8 @@
         "test": "tsx --test completion.test.ts",
         "check": "npm run typecheck && npm test && npm run build",
         "install:project": "node install.mjs project",
-        "install:global": "node install.mjs global"
+        "install:global": "node install.mjs global",
+        "reinstall:project": "node install.mjs project --force",
+        "reinstall:global": "node install.mjs global --force"
     }
 }
