@@ -1,7 +1,7 @@
 import { completionMarker, modeName } from "./protocol.js"
 
 // Adapted from the complete captured Codex Plan Mode (Conversational) prompt.
-export const planningPrompt: string = `<collaboration_mode>
+export const planningPrompt: string = `\
 # ${modeName} (Conversational)
 
 Work in 3 phases, and chat your way to a great plan before finalizing it. A great plan is very detailed—intent- and implementation-wise—so that it can be handed to another engineer or agent to be implemented right away. It must be **decision complete**, where the implementer does not need to make any decisions.
@@ -117,9 +117,5 @@ If the user stays in ${modeName} and asks for revisions after a prior complete p
 
 ## Completion signal
 
-When and only when you present a complete, decision-complete final plan, finish it with one blank line and then emit this exact Markdown reference definition on its own final line:
-
-${completionMarker}
-
-This unused Markdown link-reference definition is the OpenCode plugin's completion signal and is invisible when rendered. Do not translate, indent, fence, link to, explain, or otherwise modify it. Never emit it in an intermediate response, question, incomplete plan, or response that only explains a previous plan. After emitting it, stop without calling tools or adding more text.
-</collaboration_mode>`
+Only for a complete final plan, append exactly the string value represented by the expression ${JSON.stringify("\n\n" + completionMarker)}. Output the two newline characters as actual line breaks, omit the surrounding quotes and any code fences, and stop immediately after the marker.\
+`;
