@@ -1,6 +1,6 @@
 import { Plugin } from "@opencode/plugin/tui"
 import { onPlanReady } from "./completion.js"
-import { completionTitle, completionToastMessage } from "./protocol.js"
+import { completionMessage, completionTitle, } from "./protocol.js"
 
 export default Plugin.define({
   id: "codex-plan",
@@ -14,9 +14,9 @@ export default Plugin.define({
       },
       show: () => ctx.ui.toast.show({
         title: completionTitle,
-        message: completionToastMessage,
+        message: completionMessage,
         variant: "success",
-        duration: 8000,
+        duration: 15000,
       }),
     })
   },
