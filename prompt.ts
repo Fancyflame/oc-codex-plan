@@ -1,4 +1,4 @@
-import { completionMarker, modeName } from "./protocol.js"
+import { completionMarker, modeName } from "./protocol.js";
 
 // Adapted from the complete captured Codex Plan Mode (Conversational) prompt.
 export const planningPrompt: string = `\
@@ -117,5 +117,5 @@ If the user stays in ${modeName} and asks for revisions after a prior complete p
 
 ## Completion signal
 
-Only for a complete final plan, append exactly the string value represented by the expression ${JSON.stringify("\n\n" + completionMarker)}. Output the two newline characters as actual line breaks, omit the surrounding quotes and any code fences, and stop immediately after the marker.\
+After every complete plan or revision, append exactly the string value represented by the expression ${JSON.stringify("\n\n" + completionMarker)}. Output the two newline characters as actual line breaks, omit the surrounding quotes and any code fences, and stop immediately after the marker.\
 `;
