@@ -2,8 +2,8 @@
   "extends": "./tsconfig.json",
   "compilerOptions": {
     "noEmit": false,
-    "rootDir": ".",
+    "rootDir": "src",
     "outDir": "dist"
   },
-  "include": ["server.ts", "tui.ts", "protocol.ts", "prompt.ts", "completion.ts"]
+  "include": ["src/server.ts", "src/tui.ts", "src/protocol.ts", "src/prompt.ts", "src/completion.ts"]
 }

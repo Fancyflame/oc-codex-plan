@@ -25,7 +25,7 @@
     "scripts": {
         "build": "tsc -p tsconfig.build.json && vite build",
         "typecheck": "tsc --noEmit",
-        "test": "tsx --test completion.test.ts",
+        "test": "tsx --test src/completion.test.ts",
         "check": "npm run typecheck && npm test && npm run build",
         "install:project": "node install.mjs project",
         "install:global": "node install.mjs global",
